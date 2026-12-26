@@ -1386,7 +1386,10 @@ function doLogin() {
 
 function resetAndReload() {
   if(confirm('Ovo će izbrisati sve lokalne podatke i resetovati na početne vrijednosti. Nastaviti?')) {
-    localStorage.clear();
+    // Domena je zajednička za više aplikacija: brišu se samo ključevi ove aplikacije.
+    Object.keys(localStorage)
+      .filter(k => /^(dokuvod_|sharelog_)/.test(k) || ['sb_url','sb_key','sb_table','anthro_key'].includes(k))
+      .forEach(k => localStorage.removeItem(k));
     sessionStorage.clear();
     location.reload();
   }
